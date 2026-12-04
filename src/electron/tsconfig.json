@@ -1,0 +1,8 @@
+{
+    "compilerOptions":{
+        "strict":true,//for null safety 
+        "target": "esnext",// controls mordern js and it converts typescript files into esmodules 
+        "module":"nodenext",//allows import export syntax
+        "outDir":"../../dist-electron"
+    }
+}
