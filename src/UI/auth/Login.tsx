@@ -64,6 +64,7 @@ export default function LoginForm({ onSubmit }: LoginFormProps) {
         />
         <FormInput
           label="Password: "
+          type="password"
           id="password"
           placeholder="Password"
           value={password}
