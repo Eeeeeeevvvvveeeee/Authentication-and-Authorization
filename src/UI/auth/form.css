@@ -21,6 +21,7 @@
 
 /* Small uppercase eyebrow text */
 .auth-eyebrow {
+  text-align: center;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -31,6 +32,7 @@
 
 /* Main "Log in" heading */
 .auth-title {
+  text-align: center;
   font-size: 1.75rem;
   font-weight: 700;
   color: #111827;
@@ -39,6 +41,7 @@
 
 /* Subtitle */
 .auth-subtitle {
+  text-align: center;
   font-size: 0.875rem;
   color: #6b7280;
   margin: 0 0 1.75rem 0;

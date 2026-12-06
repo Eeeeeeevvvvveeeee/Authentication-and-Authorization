@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { useNavigate, useLocation } from "react-router-dom";
 import './form.css'
+import { AuthLayout } from "../components/Authlayout";
+import { FormInput } from "../components/Forminputs";
 
 interface RegisterOrderProps {
     onSubmit(register: { name: string; email: string; password: any; role: string }): void
@@ -34,59 +36,47 @@ export default function Register({ onSubmit }: RegisterOrderProps) {
         }
     }
     return (
-        <div className="auth-container">
-            <div className="auth-card">
-                <p className="auth-eyebrow">New Account</p>
-                <h1 className="auth-title">Create an account</h1>
-                <p className="auth-subtitle">Enter your details!</p>
+        <AuthLayout eyebrow="Register" title="Create an account" subtitle="Enter your details!">
                 {googleMessage && (
                     <p style={{ color: '#dc2626', fontSize: '0.85rem', marginBottom: '1rem' }}>
                         {googleMessage}
                     </p>
                 )}
                 <form className="auth-form" onSubmit={handleSubmit}>
-                    <label>Name: </label>
-                    <input
-                        className="auth-input"
-                        type="text"
-                        placeholder="Name"
-                        value={name}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                            setName(e.target.value)}
-                        required
+                    <FormInput
+                    label="Name: "
+                    type="text"
+                    value={name}
+                    onChange={setName}
+                    required
+                    placeholder="Name"                    
                     />
-                    <label>Email: </label>
-                    <input
-                        className="auth-input"
-                        placeholder="Email"
-                        value={email}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>{
-                            setEmail(e.target.value), setAttempt(0)}}
-                        required
+                    <FormInput
+                    label="Email: "
+                    type="text"
+                    value={email}
+                    onChange={(e)=>{setEmail(e),setAttempt(0)}}
+                    required
+                    placeholder="Email"
                     />
-                    <label>Password: </label>
-                    <input
-                        className="auth-input"
-                        placeholder="Password"
-                        value={password}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                            setPassword(e.target.value)}
-                        required
+                    <FormInput
+                    label="Password: "
+                    value={password}
+                    onChange={setPassword}
+                    required
+                    placeholder="Password"
                     />
-                    <label>Role: </label>
-                    <input
-                        className="auth-input"
-                        placeholder="Role"
-                        value={role}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                            setRole(e.target.value)}
-                        required
+                    <FormInput
+                    label="Role: "
+                    value={role}
+                    onChange={setRole}
+                    required
+                    placeholder="Role"
                     />
                     <button className="auth-button" type="submit" id="Register">Register</button>
                     <button className="auth-button" type="button" id="signin-btn" onClick={handleNavigate}>Login</button>
                 </form>
-            </div>
-        </div>
+        </AuthLayout>
 
     )
 }
